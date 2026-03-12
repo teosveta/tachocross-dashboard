@@ -1,402 +1,438 @@
 <!DOCTYPE html>
 <html lang="bg">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TachoCross - Оперативно табло на ЕС</title>
-    
-    <!-- Typography -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- Icons -->
-    <script src="https://unpkg.com/@phosphor-icons/web"></script>
-    
-    <!-- Leaflet Map CSS -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
-    
-    <!-- Custom Styles -->
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TachoCross - Оперативно табло на ЕС</title>
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Icons -->
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+  <!-- Leaflet Map CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css">
 </head>
+
 <body>
-    <div class="dashboard-layout">
-        
-        <!-- Sidebar Navigation -->
-        <aside class="sidebar">
-            <div class="logo-section">
-                <div class="logo-icon">T</div>
-                <span class="logo-text">TachoCross</span>
-            </div>
-            
-            <nav class="nav-menu">
-                <a href="#" class="nav-item active" data-target="view-overview">
-                    <i class="ph ph-squares-four"></i> Общ преглед
-                </a>
-                <a href="#" class="nav-item" data-target="view-drivers">
-                    <i class="ph ph-users"></i> Шофьори
-                </a>
-                <a href="#" class="nav-item" data-target="view-fleets">
-                    <i class="ph ph-truck"></i> Автопаркове
-                </a>
-                <a href="#" class="nav-item" data-target="view-compliance">
-                    <i class="ph ph-shield-check"></i> Съответствие
-                    <span class="nav-badge">Активно</span>
-                </a>
-                <a href="#" class="nav-item" data-target="view-maps">
-                    <i class="ph ph-map-pin"></i> Карти
-                </a>
-                <a href="#" class="nav-item" data-target="view-reports">
-                    <i class="ph ph-file-text"></i> Отчети
-                </a>
-                <a href="#" class="nav-item" data-target="view-alerts">
-                    <i class="ph ph-bell"></i> Известия
-                </a>
-            </nav>
+  <div class="dashboard-layout">
 
-            <div class="sidebar-footer">
-                <a href="#" class="nav-item" data-target="view-settings">
-                    <i class="ph ph-gear"></i> Настройки
-                </a>
-            </div>
-        </aside>
-        
-        <!-- Main Content Area -->
-        <main class="main-content">
-            
-            <!-- Top Header -->
-            <header class="topbar">
-                <h1>Оперативно табло на ЕС</h1>
-                <div class="header-actions">
-                    <div class="datetime" id="real-time-clock">
-                        <i class="ph ph-calendar-blank"></i> <span id="clock-text">Очаквайте...</span>
-                    </div>
-                    <div class="profile-dropdown" data-target="view-profile" style="cursor: pointer;">
-                        <div class="avatar"><i class="ph ph-user"></i></div>
-                        <span>Профил</span>
-                    </div>
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="logo-section">
+        <div class="logo-icon">T</div>
+        <span class="logo-text">TachoCross</span>
+      </div>
+
+      <nav class="nav-menu">
+        <a href="#" class="nav-item active" data-target="view-overview">
+          <i class="ph ph-squares-four"></i> Общ преглед
+        </a>
+        <a href="#" class="nav-item" data-target="view-drivers">
+          <i class="ph ph-users"></i> Шофьори
+        </a>
+        <a href="#" class="nav-item" data-target="view-fleets">
+          <i class="ph ph-truck"></i> Автопаркове
+        </a>
+        <a href="#" class="nav-item" data-target="view-compliance">
+          <i class="ph ph-shield-check"></i> Съответствие
+          <span class="nav-badge">Активно</span>
+        </a>
+        <a href="#" class="nav-item" data-target="view-maps">
+          <i class="ph ph-map-pin"></i> Карти
+        </a>
+        <a href="#" class="nav-item" data-target="view-reports">
+          <i class="ph ph-file-text"></i> Отчети
+        </a>
+        <a href="#" class="nav-item" data-target="view-alerts">
+          <i class="ph ph-bell"></i> Известия
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="#" class="nav-item" data-target="view-settings">
+          <i class="ph ph-gear"></i> Настройки
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="main-content">
+
+      <!-- Top Header -->
+      <header class="topbar">
+        <h1>Оперативно табло на ЕС</h1>
+        <div class="header-actions">
+          <div class="datetime" id="real-time-clock">
+            <i class="ph ph-calendar-blank"></i> <span id="clock-text">Очаквайте...</span>
+          </div>
+          <div class="profile-dropdown" data-target="view-profile" style="cursor: pointer;">
+            <div class="avatar"><i class="ph ph-user"></i></div>
+            <span>Профил</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Views Container -->
+      <div id="view-overview" class="view-section active">
+        <div class="dashboard-grid">
+          <!-- Left Unified Area (Stats, Map, Table) -->
+          <div class="unified-left">
+
+            <!-- Stats Strip -->
+            <div class="stats-row">
+              <!-- Stat Card 1 -->
+              <div class="stat-card">
+                <div class="stat-header">
+                  <span>1. Общ автопарк</span>
+                  <i class="ph ph-dots-three-vertical"></i>
                 </div>
-            </header>
-            
-            <!-- Views Container -->
-            <div id="view-overview" class="view-section active">
-                <div class="dashboard-grid">
-                    <!-- Left Unified Area (Stats, Map, Table) -->
-                    <div class="unified-left">
-                        
-                        <!-- Stats Strip -->
-                        <div class="stats-row">
-                            <!-- Stat Card 1 -->
-                            <div class="stat-card">
-                                <div class="stat-header">
-                                    <span>1. Общ автопарк</span>
-                                    <i class="ph ph-dots-three-vertical"></i>
-                                </div>
-                                <div class="stat-numbers">
-                                    <div class="stat-block">
-                                        <span class="stat-main">348</span>
-                                        <span class="stat-label">Превозни средства</span>
-                                    </div>
-                                    <div class="stat-block">
-                                        <span class="stat-main stat-sub color-gold">342</span>
-                                        <span class="stat-label">Активни</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Stat Card 2 -->
-                            <div class="stat-card">
-                                <div class="stat-header">
-                                    <span>2. Шофьори</span>
-                                    <i class="ph ph-dots-three-vertical"></i>
-                                </div>
-                                <div class="stat-numbers">
-                                    <div class="stat-block">
-                                        <span class="stat-main">512</span>
-                                        <span class="stat-label">общо</span>
-                                    </div>
-                                    <div class="stat-block">
-                                        <span class="stat-main stat-sub color-red">18</span>
-                                        <span class="stat-label">в нарушение</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Stat Card 3 -->
-                            <div class="stat-card">
-                                <div class="stat-header">
-                                    <span>3. Оценка на съответствието</span>
-                                    <i class="ph ph-dots-three-vertical"></i>
-                                </div>
-                                <div class="stat-numbers single-block">
-                                    <div class="stat-flex">
-                                        <span class="stat-main color-green">96.4%</span>
-                                        <span class="stat-label inline">Средно за ЕС</span>
-                                    </div>
-                                    <div class="stat-progress">
-                                        <div class="progress-bar-bg">
-                                            <div class="progress-bar-fill"></div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <!-- Stat Card 4 -->
-                            <div class="stat-card">
-                                <div class="stat-header">
-                                    <span>4. Активни нарушения</span>
-                                    <i class="ph ph-dots-three-vertical"></i>
-                                </div>
-                                <div class="stat-numbers">
-                                    <div class="stat-block">
-                                        <span class="stat-main">28</span>
-                                        <span class="stat-label">случая</span>
-                                    </div>
-                                    <div class="stat-block">
-                                        <span class="stat-main stat-sub color-red" id="active-violations-count">+5</span>
-                                        <span class="stat-label color-red">от вчера</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Map Card -->
-                        <div class="map-card">
-                            <div class="card-header">
-                                <h2>Карта на местоположение и съответствие на шофьорите</h2>
-                                <select class="dark-select" id="map-style-select">
-                                    <option value="dark">Тъмен стил (Dark)</option>
-                                    <option value="light">Светъл стил (Light)</option>
-                                    <option value="satellite">Сателит (Satellite)</option>
-                                </select>
-                            </div>
-                            <div class="map-container" id="eu-map"></div>
-                        </div>
-
-                        <!-- Table Card -->
-                        <div class="table-card">
-                            <div class="card-header">
-                                <h2>Състояние на превозните средства в реално време</h2>
-                                <select class="dark-select" id="table-filter-select">
-                                    <option value="all">Всички записи</option>
-                                    <option value="violations">Само нарушения</option>
-                                    <option value="compliant">Само редовни</option>
-                                </select>
-                            </div>
-                            <div class="table-container">
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>Рег. номер</th>
-                                            <th>Шофьор</th>
-                                            <th>Местоположение</th>
-                                            <th>Статус</th>
-                                            <th>Нарушения</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody id="vehicles-table-body">
-                                        <!-- Dynamic content injected here via JS -->
-                                    </tbody>
-                                </table>
-                            </div>
-                        </div>
-
-                    </div>
-
-                    <!-- Right Unified Area (Charts) -->
-                    <div class="unified-right">
-                        
-                        <!-- Breakdowns Card -->
-                        <div class="chart-card">
-                            <div class="card-header flex-col">
-                                <h2>Метрики за съответствие <span class="dim-text">(Регламент на ЕС 1/2014)</span></h2>
-                                <span class="subtitle-text">Разбивка на нарушенията на шофьорите</span>
-                            </div>
-                            
-                            <div class="donut-container">
-                                <canvas id="violationsChart"></canvas>
-                                <div class="donut-center">
-                                    <span class="donut-num">28</span>
-                                </div>
-                            </div>
-                            
-                            <div class="donut-legend">
-                                <div class="legend-item"><span class="dot gold"></span>18 Време за шофиране</div>
-                                <div class="legend-item"><span class="dot red"></span>6 Време за почивка</div>
-                                <div class="legend-item"><span class="dot white"></span>4 Други</div>
-                            </div>
-                        </div>
-
-                        <!-- Trend Card -->
-                        <div class="chart-card">
-                            <div class="card-header flex-col">
-                                <h2>Тенденция за съответствие на автопарка</h2>
-                                <span class="subtitle-text">14 дни</span>
-                            </div>
-                            <div class="trend-container">
-                                <canvas id="trendChart"></canvas>
-                            </div>
-                        </div>
-
-                    </div>
+                <div class="stat-numbers">
+                  <div class="stat-block">
+                    <span class="stat-main">348</span>
+                    <span class="stat-label">Превозни средства</span>
+                  </div>
+                  <div class="stat-block">
+                    <span class="stat-main stat-sub color-gold">342</span>
+                    <span class="stat-label">Активни</span>
+                  </div>
                 </div>
+              </div>
+
+              <!-- Stat Card 2 -->
+              <div class="stat-card">
+                <div class="stat-header">
+                  <span>2. Шофьори</span>
+                  <i class="ph ph-dots-three-vertical"></i>
+                </div>
+                <div class="stat-numbers">
+                  <div class="stat-block">
+                    <span class="stat-main">512</span>
+                    <span class="stat-label">общо</span>
+                  </div>
+                  <div class="stat-block">
+                    <span class="stat-main stat-sub color-red">18</span>
+                    <span class="stat-label">в нарушение</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stat Card 3 -->
+              <div class="stat-card">
+                <div class="stat-header">
+                  <span>3. Оценка на съответствието</span>
+                  <i class="ph ph-dots-three-vertical"></i>
+                </div>
+                <div class="stat-numbers single-block">
+                  <div class="stat-flex">
+                    <span class="stat-main color-green">96.4%</span>
+                    <span class="stat-label inline">Средно за ЕС</span>
+                  </div>
+                  <div class="stat-progress">
+                    <div class="progress-bar-bg">
+                      <div class="progress-bar-fill"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Stat Card 4 -->
+              <div class="stat-card">
+                <div class="stat-header">
+                  <span>4. Активни нарушения</span>
+                  <i class="ph ph-dots-three-vertical"></i>
+                </div>
+                <div class="stat-numbers">
+                  <div class="stat-block">
+                    <span class="stat-main">28</span>
+                    <span class="stat-label">случая</span>
+                  </div>
+                  <div class="stat-block">
+                    <span class="stat-main stat-sub color-red" id="active-violations-count">+5</span>
+                    <span class="stat-label color-red">от вчера</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <!-- DRIVERS VIEW -->
-            <div id="view-drivers" class="view-section">
-                <div class="page-container">
-                    <div class="page-header">
-                        <div>
-                            <h2>Управление на шофьори</h2>
-                            <p class="subtitle-text">Пълен списък с екипажа, текущи статуси и нива на съответствие спрямо Регламент (ЕО) 561/2006.</p>
-                        </div>
-                        <button class="primary-btn"><i class="ph ph-plus"></i> Добавяне на шофьор</button>
-                    </div>
-
-                    <div class="action-bar table-card">
-                        <div class="search-box">
-                            <i class="ph ph-magnifying-glass"></i>
-                            <input type="text" id="driver-search" placeholder="Търсене по име или ID...">
-                        </div>
-                        <div class="filter-group">
-                            <select class="dark-select" id="driver-status-filter">
-                                <option value="all">Всички статуси</option>
-                                <option value="active">Активни (Шофира)</option>
-                                <option value="resting">Почивка</option>
-                                <option value="violation">В нарушение</option>
-                            </select>
-                            <select class="dark-select" id="driver-fleet-filter">
-                                <option value="all">Всички автопаркове</option>
-                                <option value="bg">BG Fleet Hub</option>
-                                <option value="ro">RO East Division</option>
-                                <option value="west">EU West Ops</option>
-                            </select>
-                        </div>
-                    </div>
-
-                    <div class="table-card full-width-table">
-                        <div class="table-container large">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th>ID / Име на шофьор</th>
-                                        <th>Автопарк</th>
-                                        <th>Текущ Статус</th>
-                                        <th>Оставащо време (Днес)</th>
-                                        <th>Оценка Съответствие</th>
-                                        <th>Действия</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="drivers-full-table-body">
-                                    <!-- Dynamic content injected here via JS -->
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="pagination">
-                            <span class="page-info">Показване на 1 до 7 от общо 512 записа</span>
-                            <div class="page-controls">
-                                <button class="page-btn disabled"><i class="ph ph-caret-left"></i></button>
-                                <button class="page-btn active">1</button>
-                                <button class="page-btn">2</button>
-                                <button class="page-btn">3</button>
-                                <span class="page-dots">...</span>
-                                <button class="page-btn">74</button>
-                                <button class="page-btn"><i class="ph ph-caret-right"></i></button>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+            <!-- Map Card -->
+            <div class="map-card">
+              <div class="card-header">
+                <h2>Карта на местоположение и съответствие на шофьорите</h2>
+                <select class="dark-select" id="map-style-select">
+                  <option value="dark">Тъмен стил (Dark)</option>
+                  <option value="light">Светъл стил (Light)</option>
+                  <option value="satellite">Сателит (Satellite)</option>
+                </select>
+              </div>
+              <div class="map-container" id="eu-map"></div>
             </div>
 
-            <!-- FLEETS VIEW -->
-            <div id="view-fleets" class="view-section">
-                <div class="placeholder-view">
-                    <i class="ph ph-truck ph-huge"></i>
-                    <h2>Състояние на автопарковете</h2>
-                    <p>Агрегирани данни за превозните средства, технически прегледи и застраховки.</p>
-                    <div class="fleet-cards">
-                        <div class="fleet-card"><i class="ph ph-wrench"></i> <span>3 МПС за преглед тази седмица</span></div>
-                        <div class="fleet-card"><i class="ph ph-shield-warning"></i> <span>1 Изтичаща застраховка Гражданска</span></div>
-                    </div>
-                </div>
+            <!-- Table Card -->
+            <div class="table-card">
+              <div class="card-header">
+                <h2>Състояние на превозните средства в реално време</h2>
+                <select class="dark-select" id="table-filter-select">
+                  <option value="all">Всички записи</option>
+                  <option value="violations">Само нарушения</option>
+                  <option value="compliant">Само редовни</option>
+                </select>
+              </div>
+              <div class="table-container">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Рег. номер</th>
+                      <th>Шофьор</th>
+                      <th>Местоположение</th>
+                      <th>Статус</th>
+                      <th>Нарушения</th>
+                    </tr>
+                  </thead>
+                  <tbody id="vehicles-table-body">
+                    <!-- Dynamic content injected here via JS -->
+                  </tbody>
+                </table>
+              </div>
             </div>
 
-            <!-- COMPLIANCE VIEW -->
-            <div id="view-compliance" class="view-section">
-                <div class="placeholder-view">
-                    <i class="ph ph-shield-check ph-huge color-green"></i>
-                    <h2>Център за съответствие (Пакет Мобилност 1)</h2>
-                    <p>Автоматизиран анализ на риска от глоби според Регламент 561/2006.</p>
-                    <button class="primary-btn">Генериране на пълен одит за м.Октомври</button>
+          </div>
+
+          <!-- Right Unified Area (Charts) -->
+          <div class="unified-right">
+
+            <!-- Breakdowns Card -->
+            <div class="chart-card">
+              <div class="card-header flex-col">
+                <h2>Метрики за съответствие <span class="dim-text">(Регламент на ЕС 1/2014)</span></h2>
+                <span class="subtitle-text">Разбивка на нарушенията на шофьорите</span>
+              </div>
+
+              <div class="donut-container">
+                <canvas id="violationsChart"></canvas>
+                <div class="donut-center">
+                  <span class="donut-num">28</span>
                 </div>
+              </div>
+
+              <div class="donut-legend">
+                <div class="legend-item"><span class="dot gold"></span>18 Време за шофиране</div>
+                <div class="legend-item"><span class="dot red"></span>6 Време за почивка</div>
+                <div class="legend-item"><span class="dot white"></span>4 Други</div>
+              </div>
             </div>
 
-            <!-- MAPS VIEW -->
-            <div id="view-maps" class="view-section">
-                <div class="placeholder-view maps-placeholder">
-                    <i class="ph ph-map-pin ph-huge color-gold"></i>
-                    <h2>Глобална карта на операциите</h2>
-                    <p>Специализиран изглед за диспечери - телематика и навигация в реално време, планиране на маршрути.</p>
-                    <button class="primary-btn">Отвори в цял екран</button>
-                </div>
+            <!-- Trend Card -->
+            <div class="chart-card">
+              <div class="card-header flex-col">
+                <h2>Тенденция за съответствие на автопарка</h2>
+                <span class="subtitle-text">14 дни</span>
+              </div>
+              <div class="trend-container">
+                <canvas id="trendChart"></canvas>
+              </div>
             </div>
 
-            <!-- REPORTS VIEW -->
-            <div id="view-reports" class="view-section">
-                <div class="placeholder-view">
-                    <i class="ph ph-file-text ph-huge"></i>
-                    <h2>Износ на данни и отчети</h2>
-                    <p>Възстановяване на ДДС начислено в чужбина, пътни такси (Maut) и командировъчни извлечения.</p>
-                    <div class="reports-list">
-                        <div class="report-item"><i class="ph ph-file-pdf"></i> ДДС Отчет Q3 2023.pdf</div>
-                        <div class="report-item"><i class="ph ph-file-csv"></i> Maut Такси Октомври.csv</div>
-                        <div class="report-item"><i class="ph ph-file-pdf"></i> Данъчни облекчения - Транспорт.pdf</div>
-                    </div>
-                </div>
-            </div>
+          </div>
+        </div>
+      </div>
 
-            <!-- ALERTS VIEW -->
-            <div id="view-alerts" class="view-section">
-                <div class="placeholder-view">
-                    <i class="ph ph-bell ph-huge color-red"></i>
-                    <h2>Известия и аларми</h2>
-                    <p>Критични събития в системата. Задължителен преглед!</p>
-                    <div class="alerts-feed">
-                        <div class="alert-box critical"><i class="ph ph-warning-circle"></i> Шофьор ES1982 просрочи времето с 30 минути!</div>
-                        <div class="alert-box warning"><i class="ph ph-info"></i> Изисква се обновяване на тахографски данни (Автопарк БГ).</div>
-                    </div>
-                </div>
-            </div>
+      <!-- DRIVERS VIEW -->
+      <div id="view-drivers" class="view-section">
+        <div class="page-container">
 
-            <!-- PROFILE VIEW -->
-            <div id="view-profile" class="view-section">
-                <div class="placeholder-view">
-                    <i class="ph ph-user-circle ph-huge color-gold"></i>
-                    <h2>Потребителски профил</h2>
-                    <p>Управление на лични данни, парола и роля в системата (Диспечер, Мениджър, Администратор).</p>
-                    <button class="primary-btn">Редактиране на профила</button>
-                </div>
+          <!-- KPI Stats Row -->
+          <div class="driver-kpi-row">
+            <div class="kpi-card">
+              <div class="kpi-icon active-icon"><i class="ph ph-steering-wheel"></i></div>
+              <div class="kpi-content">
+                <span class="kpi-value" id="kpi-active-drivers">0</span>
+                <span class="kpi-label">Активни шофьори</span>
+              </div>
             </div>
-
-            <!-- SETTINGS VIEW -->
-            <div id="view-settings" class="view-section">
-                <div class="placeholder-view">
-                    <i class="ph ph-gear ph-huge"></i>
-                    <h2>Системни настройки</h2>
-                    <p>Конфигурация на фирмени данни, интеграции с GPS/Телематика доставчици и системни предпочитания.</p>
-                    <div class="fleet-cards" style="justify-content: center;">
-                        <div class="fleet-card"><i class="ph ph-plugs-connected"></i> <span>API Интеграции</span></div>
-                        <div class="fleet-card"><i class="ph ph-buildings"></i> <span>Фирмени данни</span></div>
-                    </div>
-                </div>
+            <div class="kpi-card">
+              <div class="kpi-icon resting-icon"><i class="ph ph-bed"></i></div>
+              <div class="kpi-content">
+                <span class="kpi-value" id="kpi-resting-drivers">0</span>
+                <span class="kpi-label">Почивка</span>
+              </div>
             </div>
-            
-        </main>
-    </div>
+            <div class="kpi-card">
+              <div class="kpi-icon near-limit-icon"><i class="ph ph-warning"></i></div>
+              <div class="kpi-content">
+                <span class="kpi-value" id="kpi-near-limit">0</span>
+                <span class="kpi-label">Близо до лимит</span>
+              </div>
+            </div>
+            <div class="kpi-card">
+              <div class="kpi-icon violation-icon"><i class="ph ph-warning-circle"></i></div>
+              <div class="kpi-content">
+                <span class="kpi-value" id="kpi-violations">0</span>
+                <span class="kpi-label">Нарушения</span>
+              </div>
+            </div>
+          </div>
 
-    <!-- Scripts -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <script src="script.js"></script>
+          <div class="page-header">
+            <div>
+              <h2>Оперативен панел на шофьори</h2>
+              <p class="subtitle-text">Диспечерски изглед за управление на автопарк и контрол на съответствието според
+                Регламент (ЕО) 561/2006.</p>
+            </div>
+            <button class="primary-btn"><i class="ph ph-plus"></i> Добавяне на шофьор</button>
+          </div>
+
+          <div class="action-bar table-card">
+            <div class="search-box">
+              <i class="ph ph-magnifying-glass"></i>
+              <input type="text" id="driver-search" placeholder="Търсене по име или ID...">
+            </div>
+            <div class="filter-group">
+              <select class="dark-select" id="driver-status-filter">
+                <option value="all">Всички статуси</option>
+                <option value="active">Активни (Шофира)</option>
+                <option value="resting">Почивка</option>
+                <option value="violation">В нарушение</option>
+              </select>
+              <select class="dark-select" id="driver-fleet-filter">
+                <option value="all">Всички автопаркове</option>
+                <option value="bg">BG Fleet Hub</option>
+                <option value="ro">RO East Division</option>
+                <option value="west">EU West Ops</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-card full-width-table">
+            <div class="table-container large">
+              <table>
+                <thead>
+                  <tr>
+                    <th>ID / Име на шофьор</th>
+                    <th>Автопарк</th>
+                    <th>Текущ Статус</th>
+                    <th>Оставащо време (Днес)</th>
+                    <th>Оценка Съответствие</th>
+                    <th>Действия</th>
+                  </tr>
+                </thead>
+                <tbody id="drivers-full-table-body">
+                  <!-- Dynamic content injected here via JS -->
+                </tbody>
+              </table>
+            </div>
+            <div class="pagination">
+              <span class="page-info" id="page-info">Показване на 1 до 7 от общо 512 записа</span>
+              <div class="page-controls">
+                <button class="page-btn disabled" id="prev-btn"><i class="ph ph-caret-left"></i> Предишна</button>
+                <div class="page-numbers" id="page-numbers"></div>
+                <button class="page-btn" id="next-btn">Следваща <i class="ph ph-caret-right"></i></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FLEETS VIEW -->
+      <div id="view-fleets" class="view-section">
+        <div class="placeholder-view">
+          <i class="ph ph-truck ph-huge"></i>
+          <h2>Състояние на автопарковете</h2>
+          <p>Агрегирани данни за превозните средства, технически прегледи и застраховки.</p>
+          <div class="fleet-cards">
+            <div class="fleet-card"><i class="ph ph-wrench"></i> <span>3 МПС за преглед тази седмица</span></div>
+            <div class="fleet-card"><i class="ph ph-shield-warning"></i> <span>1 Изтичаща застраховка Гражданска</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- COMPLIANCE VIEW -->
+      <div id="view-compliance" class="view-section">
+        <div class="placeholder-view">
+          <i class="ph ph-shield-check ph-huge color-green"></i>
+          <h2>Център за съответствие (Пакет Мобилност 1)</h2>
+          <p>Автоматизиран анализ на риска от глоби според Регламент 561/2006.</p>
+          <button class="primary-btn">Генериране на пълен одит за м.Октомври</button>
+        </div>
+      </div>
+
+      <!-- MAPS VIEW -->
+      <div id="view-maps" class="view-section">
+        <div class="placeholder-view maps-placeholder">
+          <i class="ph ph-map-pin ph-huge color-gold"></i>
+          <h2>Глобална карта на операциите</h2>
+          <p>Специализиран изглед за диспечери - телематика и навигация в реално време, планиране на маршрути.</p>
+          <button class="primary-btn">Отвори в цял екран</button>
+        </div>
+      </div>
+
+      <!-- REPORTS VIEW -->
+      <div id="view-reports" class="view-section">
+        <div class="placeholder-view">
+          <i class="ph ph-file-text ph-huge"></i>
+          <h2>Износ на данни и отчети</h2>
+          <p>Възстановяване на ДДС начислено в чужбина, пътни такси (Maut) и командировъчни извлечения.</p>
+          <div class="reports-list">
+            <div class="report-item"><i class="ph ph-file-pdf"></i> ДДС Отчет Q3 2023.pdf</div>
+            <div class="report-item"><i class="ph ph-file-csv"></i> Maut Такси Октомври.csv</div>
+            <div class="report-item"><i class="ph ph-file-pdf"></i> Данъчни облекчения - Транспорт.pdf</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ALERTS VIEW -->
+      <div id="view-alerts" class="view-section">
+        <div class="placeholder-view">
+          <i class="ph ph-bell ph-huge color-red"></i>
+          <h2>Известия и аларми</h2>
+          <p>Критични събития в системата. Задължителен преглед!</p>
+          <div class="alerts-feed">
+            <div class="alert-box critical"><i class="ph ph-warning-circle"></i> Шофьор ES1982 просрочи времето с 30
+              минути!</div>
+            <div class="alert-box warning"><i class="ph ph-info"></i> Изисква се обновяване на тахографски данни
+              (Автопарк БГ).</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROFILE VIEW -->
+      <div id="view-profile" class="view-section">
+        <div class="placeholder-view">
+          <i class="ph ph-user-circle ph-huge color-gold"></i>
+          <h2>Потребителски профил</h2>
+          <p>Управление на лични данни, парола и роля в системата (Диспечер, Мениджър, Администратор).</p>
+          <button class="primary-btn">Редактиране на профила</button>
+        </div>
+      </div>
+
+      <!-- SETTINGS VIEW -->
+      <div id="view-settings" class="view-section">
+        <div class="placeholder-view">
+          <i class="ph ph-gear ph-huge"></i>
+          <h2>Системни настройки</h2>
+          <p>Конфигурация на фирмени данни, интеграции с GPS/Телематика доставчици и системни предпочитания.</p>
+          <div class="fleet-cards" style="justify-content: center;">
+            <div class="fleet-card"><i class="ph ph-plugs-connected"></i> <span>API Интеграции</span></div>
+            <div class="fleet-card"><i class="ph ph-buildings"></i> <span>Фирмени данни</span></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="script.js"></script>
 </body>
+
 </html>
