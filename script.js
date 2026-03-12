@@ -82,23 +82,52 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- 4. Initialize Leaflet Map ---
   const mapLayers = {
-    dark: L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, attribution: '© CartoDB' }),
-    light: L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, attribution: '© CartoDB' }),
-    satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: '© Esri' })
+    dark: L.tileLayer('https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png', {
+      maxZoom: 19,
+      attribution: '© Stadia Maps',
+      subdomains: 'abcd',
+      maxBoundsViscosity: 1.0
+    }),
+    light: L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+      maxZoom: 19,
+      attribution: '© CartoDB',
+      subdomains: 'abcd',
+      maxBoundsViscosity: 1.0
+    }),
+    satellite: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      maxZoom: 19,
+      attribution: '© Esri',
+      subdomains: 'abcd',
+      maxBoundsViscosity: 1.0
+    })
   };
 
   const map = L.map('eu-map', {
     zoomControl: true,
     attributionControl: false,
-    layers: [mapLayers.dark] // Default
+    layers: [mapLayers.dark],
+    worldCopyJump: true // This makes markers repeat across the world
   }).setView([50.1657, 12.4515], 4.2);
 
   // Map Style Switcher
   const styleSelect = document.getElementById('map-style-select');
+  let currentLayer = mapLayers.dark;
+
   if (styleSelect) {
     styleSelect.addEventListener('change', (e) => {
-      Object.values(mapLayers).forEach(layer => map.removeLayer(layer));
-      mapLayers[e.target.value].addTo(map);
+      // Save current zoom and center
+      const zoom = map.getZoom();
+      const center = map.getCenter();
+
+      // Remove current layer
+      map.removeLayer(currentLayer);
+
+      // Add new layer
+      currentLayer = mapLayers[e.target.value];
+      currentLayer.addTo(map);
+
+      // Restore zoom and center
+      map.setView(center, zoom);
     });
   }
 
@@ -106,8 +135,8 @@ document.addEventListener('DOMContentLoaded', () => {
     return L.divIcon({
       className: `custom-pin ${colorClass}`,
       html: '<div class="pulse-ring"></div><div class="core"></div>',
-      iconSize: [24, 24],
-      iconAnchor: [12, 12]
+      iconSize: [28, 28],
+      iconAnchor: [14, 14]
     });
   };
 

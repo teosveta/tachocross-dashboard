@@ -1,14 +1,15 @@
 :root {
-  --bg-main: #10141D;
-  --bg-card: #181C26;
-  --bg-sidebar: #131720;
-  --border-color: rgba(255, 255, 255, 0.06);
-  --text-main: #F3F4F6;
-  --text-muted: #9CA3AF;
-  --accent-gold: #EAB308;
-  --accent-gold-glow: rgba(234, 179, 8, 0.15);
-  --accent-red: #EF4444;
-  --accent-green: #22C55E;
+  --bg-main: #0F1419;
+  --bg-card: #1A1F2E;
+  --bg-sidebar: #131820;
+  --border-color: rgba(255, 255, 255, 0.08);
+  --text-main: #E4E6EA;
+  --text-muted: #8B949E;
+  --accent-gold: #F0B429;
+  --accent-gold-glow: rgba(240, 180, 41, 0.15);
+  --accent-red: #F85149;
+  --accent-green: #3FB950;
+  --accent-blue: #58A6FF;
 
   --font-family: 'Inter', sans-serif;
 }
@@ -338,12 +339,10 @@ body {
 .map-container {
   height: 380px;
   border-radius: 8px;
-  background-color: #0b0e14;
-  /* Default dark */
+  background-color: #1A1F2E;
   overflow: hidden;
   position: relative;
   z-index: 1;
-  /* Keep map tools inside */
 }
 
 /* Table */
@@ -465,8 +464,8 @@ tbody tr:hover {
 
 /* Map Pins */
 .custom-pin {
-  width: 16px !important;
-  height: 16px !important;
+  width: 20px !important;
+  height: 20px !important;
   position: relative;
   display: flex;
   align-items: center;
@@ -477,31 +476,32 @@ tbody tr:hover {
 }
 
 .custom-pin:hover .core {
-  transform: scale(1.3);
+  transform: scale(1.4);
   transition: transform 0.2s;
 }
 
 .custom-pin .core {
-  width: 8px;
-  height: 8px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.95);
   z-index: 2;
   transition: transform 0.2s;
 }
 
 .custom-pin.gold-pin .core {
-  background-color: var(--accent-gold);
-  box-shadow: 0 0 8px var(--accent-gold);
+  background-color: #F0B429;
+  box-shadow: 0 0 14px #F0B429, 0 0 6px rgba(240, 180, 41, 0.6);
 }
 
 .custom-pin.red-pin .core {
-  background-color: var(--accent-red);
-  box-shadow: 0 0 8px var(--accent-red);
+  background-color: #F85149;
+  box-shadow: 0 0 14px #F85149, 0 0 6px rgba(248, 81, 73, 0.6);
 }
 
 .custom-pin.green-pin .core {
-  background-color: var(--accent-green);
-  box-shadow: 0 0 8px var(--accent-green);
+  background-color: #3FB950;
+  box-shadow: 0 0 14px #3FB950, 0 0 6px rgba(63, 185, 80, 0.6);
 }
 
 .custom-pin .pulse-ring {
@@ -514,15 +514,15 @@ tbody tr:hover {
 }
 
 .custom-pin.gold-pin .pulse-ring {
-  border: 2px solid var(--accent-gold);
+  border: 2px solid rgba(240, 180, 41, 0.5);
 }
 
 .custom-pin.red-pin .pulse-ring {
-  border: 2px solid var(--accent-red);
+  border: 2px solid rgba(248, 81, 73, 0.5);
 }
 
 .custom-pin.green-pin .pulse-ring {
-  border: 2px solid var(--accent-green);
+  border: 2px solid rgba(63, 185, 80, 0.5);
 }
 
 @keyframes pulse {
@@ -683,6 +683,27 @@ tbody tr.highlighted {
   color: var(--text-muted);
   max-width: 480px;
   line-height: 1.6;
+}
+
+/* Coming Soon Badge */
+.coming-soon-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg, rgba(240, 180, 41, 0.15) 0%, rgba(240, 180, 41, 0.05) 100%);
+  border: 1px solid rgba(240, 180, 41, 0.3);
+  color: var(--accent-gold);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 8px;
+}
+
+.coming-soon-badge i {
+  font-size: 14px;
 }
 
 .primary-btn {
